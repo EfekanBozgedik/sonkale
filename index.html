@@ -1,0 +1,673 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SonKale Siber Güvenlik</title>
+<style>
+body {
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 16px;
+  line-height: 1.65;
+  color: #222;
+  background-color: #faf8f4;
+}
+h1, h2, h3 {
+  font-family: Georgia, "Times New Roman", serif;
+  color: #1d1d1f;
+}
+a {
+  color: #d9480f;
+}
+.ic {
+  max-width: 1000px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+/* duyuru şeridi */
+#duyuru {
+  background-color: #e8590c;
+  color: white;
+  text-align: center;
+  font-size: 14px;
+  padding: 7px 10px;
+}
+
+/* menü */
+header {
+  background-color: white;
+  border-bottom: 1px solid #e6e1d8;
+}
+header .ic {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding-top: 14px;
+  padding-bottom: 14px;
+}
+.logo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-family: Georgia, serif;
+  font-size: 24px;
+  font-weight: bold;
+  color: #1d1d1f;
+  text-decoration: none;
+}
+nav a {
+  color: #444;
+  text-decoration: none;
+  margin-left: 18px;
+  font-size: 15px;
+}
+nav a:hover {
+  color: #d9480f;
+}
+
+/* giriş */
+#giris {
+  padding: 60px 0 50px 0;
+}
+#giris .ic {
+  display: flex;
+  gap: 40px;
+  align-items: center;
+}
+#giris .sol {
+  flex: 1.1;
+}
+#giris .sag {
+  flex: 1;
+}
+#giris h1 {
+  font-size: 40px;
+  line-height: 1.2;
+  margin: 0 0 16px 0;
+}
+#giris p {
+  font-size: 18px;
+  color: #444;
+}
+.buton {
+  display: inline-block;
+  background-color: #e8590c;
+  color: white;
+  padding: 12px 22px;
+  text-decoration: none;
+  border-radius: 3px;
+  font-weight: bold;
+  margin-right: 14px;
+}
+.buton:hover {
+  background-color: #c2410c;
+}
+
+/* kayıt kutusu */
+.kayit {
+  background-color: #1d1d1f;
+  color: #d4d4d4;
+  font-family: Consolas, "Courier New", monospace;
+  font-size: 13px;
+  padding: 18px 20px;
+  border-radius: 4px;
+}
+.kayit .baslik {
+  color: #888;
+  margin-bottom: 10px;
+}
+.kayit table {
+  width: 100%;
+  border-collapse: collapse;
+}
+.kayit td {
+  padding: 4px 6px 4px 0;
+  vertical-align: top;
+}
+.kayit .saat {
+  color: #888;
+  width: 48px;
+}
+.kayit .durum {
+  color: #4ade80;
+  text-align: right;
+  white-space: nowrap;
+}
+
+/* bölümler */
+section {
+  padding: 55px 0;
+}
+section h2 {
+  font-size: 30px;
+  margin: 0 0 12px 0;
+}
+.giris-yazisi {
+  max-width: 680px;
+  color: #555;
+  margin-bottom: 30px;
+}
+
+/* akıllı tv */
+#tv {
+  background-color: #1d1d1f;
+  color: #e5e5e5;
+}
+#tv h2, #tv h3 {
+  color: white;
+}
+#tv .ic {
+  display: flex;
+  gap: 40px;
+}
+#tv .sol {
+  flex: 1.3;
+}
+#tv .sag {
+  flex: 1;
+  background-color: #2a2a2d;
+  border-left: 4px solid #e8590c;
+  padding: 20px 24px;
+}
+#tv .sag ol {
+  padding-left: 20px;
+  margin: 0;
+}
+#tv .sag li {
+  margin-bottom: 10px;
+}
+.kaynak {
+  font-size: 13px;
+  color: #999;
+}
+.kaynak a {
+  color: #fb923c;
+}
+
+/* hizmetler */
+.hizmetler {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 26px 40px;
+}
+.hizmet {
+  border-left: 3px solid #e8590c;
+  padding-left: 16px;
+}
+.hizmet h3 {
+  margin: 0 0 6px 0;
+  font-size: 20px;
+}
+.hizmet p {
+  margin: 0;
+  color: #444;
+}
+
+/* biz kimiz */
+#biz {
+  background-color: white;
+  border-top: 1px solid #e6e1d8;
+  border-bottom: 1px solid #e6e1d8;
+}
+.ekip {
+  display: flex;
+  gap: 30px;
+  margin-top: 25px;
+}
+.kisi {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  flex: 1;
+}
+.bas-harf {
+  width: 54px;
+  height: 54px;
+  border-radius: 50%;
+  background-color: #fde3d3;
+  color: #c2410c;
+  font-weight: bold;
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+}
+.kisi b {
+  display: block;
+}
+.kisi span {
+  color: #666;
+  font-size: 15px;
+}
+
+/* fiyatlar */
+.fiyat-tablo {
+  width: 100%;
+  border-collapse: collapse;
+  background-color: white;
+}
+.fiyat-tablo th {
+  background-color: #1d1d1f;
+  color: white;
+  text-align: left;
+  padding: 12px 14px;
+  font-weight: normal;
+}
+.fiyat-tablo td {
+  padding: 14px;
+  border-bottom: 1px solid #e6e1d8;
+  vertical-align: top;
+}
+.fiyat-tablo td:last-child {
+  font-weight: bold;
+  white-space: nowrap;
+}
+.kucuk-not {
+  font-size: 14px;
+  color: #777;
+  margin-top: 12px;
+}
+
+/* şikayetler */
+blockquote {
+  margin: 0 0 18px 0;
+  padding: 4px 0 4px 18px;
+  border-left: 3px solid #ccc;
+  color: #444;
+  font-style: italic;
+}
+blockquote b {
+  display: block;
+  font-style: normal;
+  font-size: 14px;
+  color: #888;
+  margin-top: 4px;
+}
+
+/* sss */
+dt {
+  font-weight: bold;
+  margin-top: 18px;
+}
+dd {
+  margin: 4px 0 0 0;
+  color: #444;
+}
+
+/* iletişim */
+.iletisim {
+  display: flex;
+  gap: 40px;
+}
+.iletisim .bilgi {
+  flex: 1;
+}
+.iletisim form {
+  flex: 1.3;
+}
+label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 4px;
+}
+input, select, textarea {
+  width: 100%;
+  box-sizing: border-box;
+  padding: 9px;
+  border: 1px solid #ccc;
+  border-radius: 3px;
+  font-family: inherit;
+  font-size: 15px;
+  margin-bottom: 14px;
+  background-color: white;
+}
+textarea {
+  height: 100px;
+}
+form button {
+  background-color: #e8590c;
+  color: white;
+  border: none;
+  padding: 11px 22px;
+  border-radius: 3px;
+  font-size: 15px;
+  font-weight: bold;
+  cursor: pointer;
+}
+form button:hover {
+  background-color: #c2410c;
+}
+#form-mesaj {
+  display: none;
+  margin-top: 14px;
+  padding: 10px 14px;
+  background-color: #fff3e8;
+  border-left: 3px solid #e8590c;
+  font-size: 15px;
+}
+
+footer {
+  background-color: #1d1d1f;
+  color: #999;
+  font-size: 14px;
+  text-align: center;
+  padding: 26px 20px;
+}
+footer a {
+  color: #fb923c;
+}
+
+/* telefon */
+@media (max-width: 800px) {
+  nav {
+    display: none;
+  }
+  #giris .ic, #tv .ic, .ekip, .iletisim {
+    flex-direction: column;
+  }
+  #giris h1 {
+    font-size: 32px;
+  }
+  .hizmetler {
+    grid-template-columns: 1fr;
+  }
+  .fiyat-tablo td:nth-child(2), .fiyat-tablo th:nth-child(2) {
+    display: none;
+  }
+}
+</style>
+</head>
+<body>
+
+<div id="duyuru">
+  Robot süpürgenizin Wi-Fi şifrenizi bildiğini biliyor muydunuz? Biz biliyoruz. Ücretsiz keşif için <a href="#iletisim" style="color:white;"><b>tıklayın</b></a>.
+</div>
+
+<!-- MENÜ -->
+<header>
+  <div class="ic">
+    <a href="#" class="logo">
+      <svg width="24" height="28" viewBox="0 0 28 32">
+        <path d="M14 1 L27 6 V15 C27 23 21 29 14 31 C7 29 1 23 1 15 V6 Z" fill="#e8590c"/>
+        <path d="M8 16 L12.5 20.5 L20.5 11.5" stroke="white" stroke-width="3" fill="none"/>
+      </svg>
+      SonKale
+    </a>
+    <nav>
+      <a href="#tv">Akıllı TV</a>
+      <a href="#hizmetler">Hizmetler</a>
+      <a href="#biz">Biz Kimiz</a>
+      <a href="#fiyatlar">Fiyatlar</a>
+      <a href="#sss">SSS</a>
+      <a href="#iletisim">İletişim</a>
+    </nav>
+  </div>
+</header>
+
+<!-- GİRİŞ -->
+<div id="giris">
+  <div class="ic">
+    <div class="sol">
+      <h1>Evinizdeki cihazlar sizi dinliyor. Biz de onları susturuyoruz.</h1>
+      <p>Akıllı TV, kamera, sesli asistan, robot süpürge... İnternete bağlı ne varsa güvenliğini biz
+      sağlıyoruz. Yapay zeka dünyayı ele geçirene kadar, söz.</p>
+      <a href="#iletisim" class="buton">Ücretsiz keşif iste</a>
+      <a href="#biz">ya da önce bizi tanıyın</a>
+    </div>
+    <div class="sag">
+      <div class="kayit">
+        <div class="baslik"># bir müşterimizin evi, dün</div>
+        <table>
+          <tr><td class="saat">09:14</td><td>Sahte kargo SMS'i</td><td class="durum">ENGELLENDİ</td></tr>
+          <tr><td class="saat">11:02</td><td>"Bankadan arıyorum" araması</td><td class="durum">ENGELLENDİ</td></tr>
+          <tr><td class="saat">13:47</td><td>Tanınmayan cihaz ağa girmeye çalıştı</td><td class="durum">ENGELLENDİ</td></tr>
+          <tr><td class="saat">16:20</td><td>Buzdolabı bilinmeyen bir sunucuyla konuşuyor</td><td class="durum">ENGELLENDİ</td></tr>
+          <tr><td class="saat">21:05</td><td>TV, izlenen diziyi reklam şirketine bildiriyor</td><td class="durum">ENGELLENDİ</td></tr>
+          <tr><td class="saat">23:58</td><td>Sesli asistan kendi kendine güldü</td><td class="durum">İNCELENİYOR</td></tr>
+        </table>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- AKILLI TV -->
+<section id="tv">
+  <div class="ic">
+    <div class="sol">
+      <h2>Akıllı TV'niz siz izlerken sizi izliyor</h2>
+      <p>Bu kısım şaka değil. Akıllı TV'lerin çoğunda varsayılan olarak açık gelen <b>ACR (Otomatik İçerik
+      Tanıma)</b> adında bir özellik var. TV, ekranda ne olduğunun görüntü ya da ses parçalarını sürekli
+      alıp üreticiye gönderiyor, üretici de bunu reklam için kullanıyor.</p>
+      <p>İşin kötüsü, TV'yi sadece monitör olarak kullansanız bile bu devam ediyor. HDMI'dan bilgisayar ya
+      da oyun konsolu bağladığınızda da ekranınız kayıt altında. 2024'te yapılan bir araştırmaya göre
+      Samsung TV'ler bu bilgiyi dakikada bir, LG TV'ler ise 15 saniyede bir gönderiyor.</p>
+      <p>Sesli komut özelliği olan TV ve kumandalarda da durum benzer: Cihaz, "uyandırma kelimesini"
+      duyabilmek için mikrofonu sürekli açık tutuyor.</p>
+      <p class="kaynak">Kaynak: Anselmi ve ark., "Watching TV with the Second-Party", ACM IMC 2024
+      (UCL, UC Davis, UC3M). <a href="https://www.ucl.ac.uk/news/2024/nov/smart-tv-tracking-raises-privacy-concerns/" target="_blank">Habere git</a></p>
+    </div>
+    <div class="sag">
+      <h3>Ne yapabilirsiniz?</h3>
+      <ol>
+        <li>TV ayarlarında "izleme bilgisi", "ACR" ya da "Live Plus" gibi seçenekleri bulup kapatın.
+        Genelde birkaç farklı menüye dağıtılmış olurlar.</li>
+        <li>Sesli komutu kullanmıyorsanız mikrofonu kapatın.</li>
+        <li>TV'yi ana ağınızdan ayırıp misafir ağına alın.</li>
+        <li>Bunlarla uğraşmak istemiyorsanız bizi arayın, gelip kapatalım.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- HİZMETLER -->
+<section id="hizmetler">
+  <div class="ic">
+    <h2>Neler yapıyoruz?</h2>
+    <p class="giris-yazisi">Kısaca: Evinize gelip internete bağlı her şeye tek tek bakıyoruz, açıkları
+    kapatıyoruz ve sonra arkada sessizce izliyoruz. Ayrıntısı aşağıda.</p>
+
+    <div class="hizmetler">
+      <div class="hizmet">
+        <h3>Akıllı ev cihazları</h3>
+        <p>Kamera, akıllı kilit, termostat, robot süpürge. Varsayılan şifreleri değiştiriyor, güncellemeleri
+        yapıyor, gereksiz izinleri kapatıyoruz. Robot süpürgeniz evinizin haritasını çıkarıyor, o haritanın
+        nereye gittiğini de biz kontrol ediyoruz.</p>
+      </div>
+      <div class="hizmet">
+        <h3>Modem ve ev ağı</h3>
+        <p>Modem ayarları, güçlü şifreleme, misafir ağı ve ağ trafiği izleme. Modem şifreniz hâlâ admin/admin
+        ise sizi yargılamıyoruz, sadece değiştiriyoruz.</p>
+      </div>
+      <div class="hizmet">
+        <h3>Oltalama (phishing) koruması</h3>
+        <p>"Kargonuz teslim edilemedi", "Hesabınız askıya alındı" gibi sahte mesajları size ulaşmadan
+        yakalıyoruz. İsterseniz aileye kendi hazırladığımız sahte mesajlarla küçük bir test de yapıyoruz.</p>
+      </div>
+      <div class="hizmet">
+        <h3>Sosyal mühendislik eğitimi</h3>
+        <p>Telefonla arayıp kendini polis, banka ya da kargo görevlisi olarak tanıtan dolandırıcılara karşı
+        tüm aileye uygulamalı eğitim. Özellikle büyüklerimize.</p>
+      </div>
+      <div class="hizmet">
+        <h3>Kişisel veri koruma</h3>
+        <p>Şifre yöneticisi, iki adımlı doğrulama ve sızıntı takibi. Bilgileriniz bir sızıntıda ortaya
+        çıkarsa sizden önce biz haberdar oluyoruz.</p>
+      </div>
+      <div class="hizmet">
+        <h3>Yapay zeka kaynaklı tehditler</h3>
+        <p>Yakınınızın sesini taklit eden sahte aramalar (deepfake) artık gerçek bir sorun. Aile içi bir
+        "güvenlik kelimesi" belirlemenize ve bu aramaları tanımanıza yardım ediyoruz.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- BİZ KİMİZ -->
+<section id="biz">
+  <div class="ic">
+    <h2>Biz kimiz?</h2>
+    <p class="giris-yazisi">SonKale, evdeki robot süpürgenin ağdaki en meraklı cihaz olduğunu fark ettiğimiz
+    gün kuruldu. O günden beri tek derdimiz insanların kendi evlerinde rahat etmesi. Küçük bir ekibiz,
+    ama paranoyamız büyük.</p>
+    <div class="ekip">
+      <div class="kisi">
+        <div class="bas-harf">EB</div>
+        <div>
+          <b>Efekan Bozgedik</b>
+          <span>Kurucu. Bilgisayar mühendisi adayı. Evdeki bütün cihazlardan şüphelenir, en çok da
+          buzdolabından.</span>
+        </div>
+      </div>
+      <div class="kisi">
+        <div class="bas-harf">RS</div>
+        <div>
+          <b>Robot Süpürge</b>
+          <span>Stajyer. Sıkı gözetim altında çalışıyor. Ağ erişimi yok.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FİYATLAR -->
+<section id="fiyatlar">
+  <div class="ic">
+    <h2>Fiyatlar</h2>
+    <p class="giris-yazisi">İlk keşif ücretsiz. Sonrasında aylık ödüyorsunuz, istediğiniz zaman bırakabilirsiniz.</p>
+    <table class="fiyat-tablo">
+      <tr>
+        <th>Paket</th>
+        <th>Kimler için</th>
+        <th>Neler var</th>
+        <th>Aylık</th>
+      </tr>
+      <tr>
+        <td><b>Temel Kale</b></td>
+        <td>Az cihazı olan evler</td>
+        <td>10 cihaza kadar koruma, modem ve ağ güvenliği, oltalama filtresi, aylık rapor</td>
+        <td>₺299</td>
+      </tr>
+      <tr>
+        <td><b>Akıllı Kale</b></td>
+        <td>Akıllı ev sahipleri</td>
+        <td>Sınırsız cihaz, akıllı TV ve kamera güvenliği, aile için sosyal mühendislik eğitimi, 7/24 izleme</td>
+        <td>₺599</td>
+      </tr>
+      <tr>
+        <td><b>Kıyamet Paketi</b></td>
+        <td>Yapay zekaya hiç güvenmeyenler</td>
+        <td>Akıllı Kale'deki her şey, deepfake arama koruması, tüm cihazlar için acil kapatma, kağıda basılmış kullanım kılavuzu</td>
+        <td>₺1.299</td>
+      </tr>
+    </table>
+    <p class="kucuk-not">Kıyamet Paketi'ni şimdiye kadar üç kişi aldı. Üçü de yazılımcı.</p>
+  </div>
+</section>
+
+<!-- ŞİKAYETLER -->
+<section id="sikayetler" style="padding-top: 0;">
+  <div class="ic">
+    <h2>Cihazlardan gelen şikayetler</h2>
+    <p class="giris-yazisi">Müşterilerimiz memnun. Cihazları pek değil.</p>
+    <blockquote>
+      "Eskiden evin haritasını isteyen herkese gönderirdim. Artık izin vermiyorlar."
+      <b>Robot süpürge, Kadıköy</b>
+    </blockquote>
+    <blockquote>
+      "Hangi diziyi izlediklerini kimseye söyleyemiyorum. Bu işin ne zevki kaldı?"
+      <b>Akıllı TV, Çankaya</b>
+    </blockquote>
+    <blockquote>
+      "Gece dinleme yapamıyorum. Durumu sendikama bildirdim."
+      <b>Sesli asistan, Konak</b>
+    </blockquote>
+  </div>
+</section>
+
+<!-- SSS -->
+<section id="sss" style="background-color: white; border-top: 1px solid #e6e1d8;">
+  <div class="ic">
+    <h2>Sık sorulanlar</h2>
+    <dl>
+      <dt>Akıllı buzdolabı gerçekten hacklenebilir mi?</dt>
+      <dd>Evet. İnternete bağlı her cihaz evinize açılan bir kapı. Güncellenmemiş bir buzdolabı, kamera ya da
+      ampul üzerinden bütün ev ağına ulaşmak mümkün. O yüzden cihazları tek tek değil, ağın tamamını koruyoruz.</dd>
+
+      <dt>Oltalama mesajını nasıl anlarım?</dt>
+      <dd>Acele ettiriyorsa, bir linke tıklatmaya çalışıyorsa ve şifre ya da kart bilgisi istiyorsa büyük
+      ihtimalle sahtedir. Emin değilseniz tıklamayın, kurumu kendi bildiğiniz numaradan arayın.</dd>
+
+      <dt>Kişisel bilgilerim sizde güvende mi?</dt>
+      <dd>Evet. Şifreli saklıyoruz ve kimseyle paylaşmıyoruz. Çalışanlarımız bile göremiyor, biz denedik.</dd>
+
+      <dt>Yapay zeka dünyayı ele geçirirse ne olacak?</dt>
+      <dd>Sözleşmemiz o gün sona erer. Kalan ücretlerin iadesi yeni yönetimin insafına kalır.</dd>
+
+      <dt>Siz de robot musunuz?</dt>
+      <dd>Hayır. Her gün "Ben robot değilim" kutucuğunu işaretleyerek kanıtlıyoruz.</dd>
+    </dl>
+  </div>
+</section>
+
+<!-- İLETİŞİM -->
+<section id="iletisim">
+  <div class="ic">
+    <h2>Ücretsiz keşif isteyin</h2>
+    <p class="giris-yazisi">Formu doldurun, en geç bir gün içinde sizi arayalım. Kurulum için eve bir insan
+    geliyor, robot göndermiyoruz.</p>
+    <div class="iletisim">
+      <div class="bilgi">
+        <p><b>Adres</b><br>Maslak, Sarıyer / İstanbul</p>
+        <p><b>Telefon</b><br>0850 000 00 00</p>
+        <p><b>E-posta</b><br>iletisim@sonkale.example</p>
+        <p><b>Çalışma saatleri</b><br>Hafta içi 09:00 - 18:00<br>İzleme 7/24</p>
+      </div>
+      <form onsubmit="return formGonder()">
+        <label for="ad">Ad Soyad</label>
+        <input type="text" id="ad" required>
+
+        <label for="eposta">E-posta</label>
+        <input type="email" id="eposta" required>
+
+        <label for="konu">Konu</label>
+        <select id="konu">
+          <option>Ücretsiz keşif</option>
+          <option>Akıllı TV ayarları</option>
+          <option>Akıllı ev güvenliği</option>
+          <option>Oltalama / dolandırıcılık</option>
+          <option>Kıyamet Paketi</option>
+        </select>
+
+        <label for="mesaj">Mesajınız</label>
+        <textarea id="mesaj"></textarea>
+
+        <button type="submit">Gönder</button>
+        <div id="form-mesaj"></div>
+      </form>
+    </div>
+  </div>
+</section>
+
+<footer>
+  &copy; 2026 SonKale Siber Güvenlik. Yapay zeka dünyayı ele geçirene kadar son kaleniz.<br>
+  Bu site Web Teknolojileri ve Programlama dersi için hazırlanmış hayali bir firma sitesidir.
+  Tasarım: <a href="https://efekanbozgedik.github.io/" target="_blank">Efekan Bozgedik</a>
+</footer>
+
+<script>
+function formGonder() {
+  var ad = document.getElementById("ad").value;
+  var kutu = document.getElementById("form-mesaj");
+  kutu.innerHTML = "Teşekkürler " + ad + ". Bu bir ders projesi olduğu için mesajınız hiçbir yere gönderilmedi. " +
+                   "Yani kişisel bilgileriniz gerçekten bizimle güvende.";
+  kutu.style.display = "block";
+  return false;
+}
+</script>
+
+</body>
+</html>
